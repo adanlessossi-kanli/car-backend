@@ -6,7 +6,7 @@ import copy
 from helpers import call_llm_robust, create_mcp_message
 from registry import AGENT_TOOLKIT
 
-# === 6.1. The Tracer ===
+# === 1. The Tracer ===
 class ExecutionTrace:
     """Logs the entire execution flow for debugging and analysis."""
     def __init__(self, goal):
@@ -39,7 +39,7 @@ class ExecutionTrace:
         self.duration = time.time() - self.start_time
         logging.info(f"Trace finalized with status '{status}'. Duration: {self.duration:.2f}s")
 
-# === 6.2. The Planner ===
+# === 2. The Planner ===
 def planner(goal, capabilities, client, generation_model):
     """Analyzes the goal and generates a structured Execution Plan using the LLM."""
     logging.info("Planner activated. Analyzing goal and generating execution plan...")
@@ -104,7 +104,7 @@ EXAMPLE OUTPUT FORMAT:
         logging.error(f"Planner failed to generate a valid plan. Error: {e}")
         raise e
 
-# === 6.3. The Executor ===
+# === 3. The Executor ===
 def resolve_dependencies(input_params, state):
     """Helper function to replace $$REF$$ placeholders with data from the execution state."""
     resolved_input = copy.deepcopy(input_params)

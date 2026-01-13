@@ -5,7 +5,7 @@ import logging
 import agents
 from helpers import create_mcp_message # This might be needed depending on your final structure
 
-# === 5. The Agent Registry (Final Hardened Version) ===
+# === The Agent Registry ===
 class AgentRegistry:
     def __init__(self):
         self.registry = {

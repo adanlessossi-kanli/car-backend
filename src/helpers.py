@@ -1,4 +1,4 @@
-# 3.Helper Functions (LLM, Embeddings, and MCP)
+# Helper Functions (LLM, Embeddings, and MCP)
 
 # === Imports for this section ===
 import logging
@@ -131,8 +131,7 @@ def helper_sanitize_input(text):
     logging.info("[Sanitizer] Input passed sanitization check.")
     return text
 
-# FILE: commons/ch8/helpers.py
-# === Moderation Utility (New for Chapter 8) ===
+# === Moderation Utility ===
 def helper_moderate_content(text_to_moderate, client):
     """
     Uses the OpenAI Moderation API to check if content is flagged and returns a full report.

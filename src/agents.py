@@ -3,7 +3,7 @@ import logging
 import json
 from helpers import query_pinecone, call_llm_robust, create_mcp_message
 
-# === 4.1. Context Librarian Agent (Upgraded) ===
+# === 1. Context Librarian Agent (Upgraded) ===
 def agent_context_librarian(mcp_message, client, index, embedding_model, namespace_context):
     """Retrieves the appropriate Semantic Blueprint from the Context Library."""
     logging.info("[Librarian] Activated. Analyzing intent...")
@@ -35,7 +35,7 @@ def agent_context_librarian(mcp_message, client, index, embedding_model, namespa
         logging.error(f"[Librarian] An error occurred: {e}")
         raise e
 
-# === 4.2. Researcher Agent (UPGRADED for High-Fidelity RAG) ===
+# === 2. Researcher Agent (UPGRADED for High-Fidelity RAG) ===
 from helpers import helper_sanitize_input # Add this new import at the top of the file
 
 def agent_researcher(mcp_message, client, index, generation_model, embedding_model, namespace_knowledge):
@@ -106,10 +106,7 @@ def agent_researcher(mcp_message, client, index, generation_model, embedding_mod
         logging.error(f"[Researcher] An error occurred: {e}")
         raise e
 
-# === 4.2. Agent writer upgraded for Chapter 7 ===
-# FILE: commons/ch6/agents.py (UPGRADED agent_writer)
-# FILE: commons/ch7/agents.py (FINAL UPGRADED agent_writer)
-
+# === 3 Agent writer ===
 def agent_writer(mcp_message, client, generation_model):
     """Combines research with a blueprint to generate the final output."""
     logging.info("[Writer] Activated. Applying blueprint to source material...")
@@ -163,8 +160,7 @@ def agent_writer(mcp_message, client, generation_model):
         logging.error(f"[Writer] An error occurred: {e}")
         raise e
 
-# FILE: Chapter 6
-# === 4.4. Summarizer Agent (New for Context Reduction) ===
+# === 4. Summarizer Agent (For Context Reduction) ===
 def agent_summarizer(mcp_message, client, generation_model):
     """
     Reduces a large text to a concise summary based on an objective.
